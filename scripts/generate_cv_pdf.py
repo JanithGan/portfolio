@@ -1,6 +1,6 @@
 import json
 from pathlib import Path
-from xml.sax.saxutils import escape
+from xml.sax.saxutils import escape, quoteattr
 
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
@@ -240,6 +240,8 @@ for job in PROFILE['experience']:
 story += section('Education')
 for item in PROFILE['education']:
     note = f"{escape(plain(item['school']))}  |  <b>{escape(plain(item['note']))}</b>" if item['note'] == 'Reading for M.Sc.' else f"{escape(plain(item['school']))}  |  {escape(plain(item['note']))}"
+    if item.get('transcriptUrl'):
+        note += f"  |  <link href={quoteattr(item['transcriptUrl'])} color=\"#145da9\"><u>View transcript</u></link>"
     block = [title_row(item['degree'], item['period']),
              Paragraph(note, styles['Small']),
              Spacer(1, 1.8*mm)]
