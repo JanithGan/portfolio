@@ -1,3 +1,7 @@
 node_modules/
 dist/
 .astro/
+.DS_Store
+work/vendor/
+work/polished-cv.png
+work/janith-cv.tex

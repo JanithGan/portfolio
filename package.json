@@ -9,9 +9,5 @@
   },
   "dependencies": {
     "astro": "^5.0.0"
-  },
-  "devDependencies": {
-    "devicon": "^2.18.0",
-    "simple-icons": "^16.41.0"
   }
 }
