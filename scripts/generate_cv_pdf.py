@@ -27,19 +27,20 @@ MUTED = colors.HexColor('#52667a')
 RULE = colors.HexColor('#d7e2ef')
 
 styles = getSampleStyleSheet()
-styles.add(ParagraphStyle(name='Eyebrow', fontName='Courier', fontSize=7.2, leading=9, textColor=BLUE, spaceAfter=3))
-styles.add(ParagraphStyle(name='Name', fontName='Helvetica-Bold', fontSize=25, leading=27, textColor=NAVY, spaceAfter=4))
-styles.add(ParagraphStyle(name='Role', fontName='Helvetica-Bold', fontSize=9.8, leading=12, textColor=BODY))
-styles.add(ParagraphStyle(name='Contact', fontName='Helvetica', fontSize=7.6, leading=10, textColor=MUTED, alignment=2))
-styles.add(ParagraphStyle(name='Section', fontName='Courier-Bold', fontSize=8.8, leading=10.5, textColor=BLUE, spaceBefore=6.5, spaceAfter=3.5))
-styles.add(ParagraphStyle(name='Summary', fontName='Helvetica', fontSize=8.5, leading=11.6, textColor=BODY))
-styles.add(ParagraphStyle(name='Entry', fontName='Helvetica-Bold', fontSize=9.1, leading=10.8, textColor=NAVY))
-styles.add(ParagraphStyle(name='Date', fontName='Courier', fontSize=7.4, leading=9, textColor=BLUE, alignment=2))
-styles.add(ParagraphStyle(name='Meta', fontName='Helvetica', fontSize=8.1, leading=9.8, textColor=BLUE, spaceAfter=1.5))
-styles.add(ParagraphStyle(name='BodyCompact', fontName='Helvetica', fontSize=8, leading=10.1, textColor=BODY))
-styles.add(ParagraphStyle(name='Small', fontName='Helvetica', fontSize=7.6, leading=9.5, textColor=MUTED))
-styles.add(ParagraphStyle(name='SkillLabel', fontName='Helvetica-Bold', fontSize=7.6, leading=9.6, textColor=NAVY))
-styles.add(ParagraphStyle(name='SkillValue', fontName='Helvetica', fontSize=7.6, leading=9.6, textColor=BODY))
+styles.add(ParagraphStyle(name='Eyebrow', fontName='Courier', fontSize=7, leading=8.5, textColor=BLUE, spaceAfter=3))
+styles.add(ParagraphStyle(name='Name', fontName='Helvetica-Bold', fontSize=24, leading=26, textColor=NAVY, spaceAfter=4))
+styles.add(ParagraphStyle(name='Role', fontName='Helvetica-Bold', fontSize=9, leading=11, textColor=BODY))
+styles.add(ParagraphStyle(name='Contact', fontName='Helvetica', fontSize=7.3, leading=9.4, textColor=MUTED, alignment=2))
+styles.add(ParagraphStyle(name='Section', fontName='Courier-Bold', fontSize=7, leading=8.5, textColor=BLUE, spaceBefore=8, spaceAfter=4))
+styles.add(ParagraphStyle(name='Summary', fontName='Helvetica', fontSize=8.5, leading=12.2, textColor=BODY))
+styles.add(ParagraphStyle(name='Entry', fontName='Helvetica-Bold', fontSize=9.5, leading=11, textColor=NAVY))
+styles.add(ParagraphStyle(name='Date', fontName='Courier', fontSize=7.5, leading=9, textColor=BLUE, alignment=2))
+styles.add(ParagraphStyle(name='Meta', fontName='Helvetica', fontSize=8, leading=9.5, textColor=BLUE, spaceAfter=1))
+styles.add(ParagraphStyle(name='BodyCompact', fontName='Helvetica', fontSize=7.2, leading=9.8, textColor=BODY))
+styles.add(ParagraphStyle(name='BodyBullet', parent=styles['BodyCompact'], leftIndent=9, firstLineIndent=-7, spaceAfter=0.6))
+styles.add(ParagraphStyle(name='Small', fontName='Helvetica', fontSize=7.5, leading=9, textColor=MUTED))
+styles.add(ParagraphStyle(name='SkillLabel', fontName='Helvetica-Bold', fontSize=7, leading=9, textColor=NAVY))
+styles.add(ParagraphStyle(name='SkillValue', fontName='Helvetica', fontSize=7, leading=9, textColor=BODY))
 
 
 def plain(value):
@@ -53,11 +54,11 @@ def para(value, style='BodyCompact'):
 
 def section(title):
     return [Paragraph(escape(title.upper()), styles['Section']),
-            HRFlowable(width='100%', thickness=.55, color=RULE, spaceBefore=0, spaceAfter=2)]
+            HRFlowable(width='100%', thickness=.55, color=RULE, spaceBefore=0, spaceAfter=3)]
 
 
 def title_row(title, date=''):
-    table = Table([[para(title, 'Entry'), para(date, 'Date')]], colWidths=[137*mm, 45*mm])
+    table = Table([[para(title, 'Entry'), para(date, 'Date')]], colWidths=[140*mm, 48*mm])
     table.setStyle(TableStyle([
         ('VALIGN', (0, 0), (-1, -1), 'TOP'),
         ('LEFTPADDING', (0, 0), (-1, -1), 0),
@@ -83,12 +84,12 @@ def draw_page(canvas, doc):
 
 
 doc = SimpleDocTemplate(
-    str(OUT), pagesize=A4, rightMargin=14*mm, leftMargin=14*mm,
-    topMargin=8*mm, bottomMargin=11*mm,
+    str(OUT), pagesize=A4, rightMargin=11*mm, leftMargin=11*mm,
+    topMargin=9*mm, bottomMargin=11*mm,
     title='Janith Ganepola - Curriculum Vitae', author=PROFILE['name'],
     pageCompression=1,
 )
-width = A4[0] - 28*mm
+width = A4[0] - 22*mm
 contact = '<br/>'.join(escape(plain(s)) for s in [
     f"{PROFILE['email']}  |  {PROFILE['phone']}",
     PROFILE['location'],
@@ -100,7 +101,7 @@ header = Table([[
      para(PROFILE['name'], 'Name'),
      para(f"{PROFILE['role']}  |  {PROFILE['company']}", 'Role')],
     Paragraph(contact, styles['Contact']),
-]], colWidths=[112*mm, width - 112*mm])
+]], colWidths=[118*mm, width - 118*mm])
 header.setStyle(TableStyle([
     ('VALIGN', (0, 0), (-1, -1), 'BOTTOM'),
     ('LEFTPADDING', (0, 0), (-1, -1), 0),
@@ -118,16 +119,32 @@ story += section('Experience')
 for job in PROFILE['experience']:
     block = [title_row(job['role'], job['period']),
              para(f"{job['organization']}  |  {job['context']}", 'Meta')]
-    for bullet in job['bullets']:
-        block.append(Paragraph('&bull;&nbsp; ' + escape(plain(bullet)), styles['BodyCompact']))
-    block.append(Spacer(1, 1.8*mm))
+    bullet_cells = []
+    bullets = job['bullets']
+    for index in range(0, len(bullets), 2):
+        row = [Paragraph('&bull;&nbsp; ' + escape(plain(bullet)), styles['BodyBullet']) for bullet in bullets[index:index + 2]]
+        if len(row) == 1:
+            row.append('')
+        bullet_cells.append(row)
+    if bullet_cells:
+        bullet_table = Table(bullet_cells, colWidths=[94*mm, 94*mm], hAlign='LEFT')
+        bullet_table.setStyle(TableStyle([
+            ('VALIGN', (0, 0), (-1, -1), 'TOP'),
+            ('LEFTPADDING', (0, 0), (-1, -1), 0),
+            ('RIGHTPADDING', (0, 0), (-1, -1), 3*mm),
+            ('TOPPADDING', (0, 0), (-1, -1), .6),
+            ('BOTTOMPADDING', (0, 0), (-1, -1), .6),
+        ]))
+        block.append(bullet_table)
+    block.append(Spacer(1, 2*mm))
     story.append(KeepTogether(block))
 
 story += section('Education')
 for item in PROFILE['education']:
+    note = f"{escape(plain(item['school']))}  |  <b>{escape(plain(item['note']))}</b>" if item['note'] == 'Reading for M.Sc.' else f"{escape(plain(item['school']))}  |  {escape(plain(item['note']))}"
     block = [title_row(item['degree'], item['period']),
-             para(f"{item['school']}  |  {item['note']}", 'Small'),
-             Spacer(1, 1.2*mm)]
+             Paragraph(note, styles['Small']),
+             Spacer(1, 1.6*mm)]
     story.append(KeepTogether(block))
 
 story += section('Selected project work')
@@ -136,7 +153,7 @@ for project in PROFILE['projects']:
              para(project['subtitle'], 'Meta'),
              para(project['description'], 'BodyCompact'),
              para('Technologies: ' + ', '.join(project['technologies']), 'Small'),
-             Spacer(1, 1.6*mm)]
+             Spacer(1, 2*mm)]
     story.append(KeepTogether(block))
 
 story += section('Technical skills')
@@ -151,7 +168,7 @@ skills.setStyle(TableStyle([
     ('LEFTPADDING', (0, 0), (-1, -1), 0),
     ('RIGHTPADDING', (0, 0), (-1, -1), 2*mm),
     ('TOPPADDING', (0, 0), (-1, -1), 2),
-    ('BOTTOMPADDING', (0, 0), (-1, -1), 2.5),
+    ('BOTTOMPADDING', (0, 0), (-1, -1), 2),
     ('LINEBELOW', (0, 0), (-1, -1), .25, RULE),
 ]))
 story.append(skills)
