@@ -6,7 +6,7 @@ const allSkills = profile.skillGroups.map((group) => ({ label: group.label, skil
 ---
 <BaseLayout title="Janith Ganepola — CV" description="Recruiter-friendly CV for Janith Ganepola, Associate Technical Lead.">
   <main class="cv-page">
-    <div class="cv-toolbar"><a href="/" class="cv-back">← Portfolio</a><span>Recruiter edition · Updated December 2026</span><a class="cv-download" href="/janith-ganepola-cv.pdf" download>Download PDF ↓</a><button id="print-cv" type="button">Print / Save as PDF ↗</button></div>
+    <div class="cv-toolbar"><a href={import.meta.env.BASE_URL} class="cv-back">← Portfolio</a><span>Recruiter edition · Updated December 2026</span><a class="cv-download" href={`${import.meta.env.BASE_URL}janith-ganepola-cv.pdf`} download>Download PDF ↓</a><button id="print-cv" type="button">Print / Save as PDF ↗</button></div>
     <article class="resume-sheet">
       <header class="resume-header"><div><p class="resume-eyebrow">SOFTWARE ENGINEERING · TECHNICAL LEADERSHIP</p><h1>{profile.name}</h1><p class="resume-role">{profile.role} <span>at</span> {profile.company}</p></div><div class="resume-contact"><a href={`mailto:${profile.email}`}>{profile.email}</a><a href={`tel:${profile.phone.replaceAll(' ','')}`}>{profile.phone}</a><span>{profile.location}</span><a href={profile.linkedin}>LinkedIn</a><a href={profile.github}>GitHub</a></div></header>
       <section class="resume-section"><h2>Profile</h2><p class="resume-summary">{profile.statement}</p></section>
