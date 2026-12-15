@@ -15,6 +15,8 @@
 .light-mode .availability-dot,.light-mode .chip-pulse{box-shadow:0 0 10px #145fb255}
 .light-mode .filter-button{color:#344b63;border-color:#bfcede}
 .light-mode .filter-button span{color:#586f88}
+.skill-tile{color:inherit;text-decoration:none}
+.skill-tile:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .light-mode .project-period,.light-mode .project-index,.light-mode .stack-count,.light-mode .stack-foot .mono{color:#4c627a}
 .light-mode .education-date,.light-mode .education-item small,.light-mode .cert-card small,.light-mode .contact-aside .mono,.light-mode .job-period small,.light-mode .job-context{color:#52677e}
 .light-mode .cert-kicker{color:#536b82}

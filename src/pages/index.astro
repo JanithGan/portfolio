@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { profile } from '../data/profile.js';
 const skills = profile.skillGroups.flatMap((group) => group.skills);
 ---
-<BaseLayout title="Janith Ganepola — Software Engineer" description="Associate Technical Lead building resilient systems and thoughtful product experiences.">
+<BaseLayout title="Janith Ganepola — Software Engineer" description="Associate Technical Lead building resilient systems with a thoughtful approach to AI-assisted and agentic engineering.">
   <div class="site-shell">
     <header class="topbar">
       <a class="wordmark" href="#top" aria-label="Janith Ganepola home"><span class="mark">JG</span><span>JANITH GANEPOLA</span></a>
@@ -16,9 +16,9 @@ const skills = profile.skillGroups.flatMap((group) => group.skills);
     <main id="top">
       <section class="hero section-wrap">
         <div class="hero-copy">
-          <div class="eyebrow"><span class="availability-dot"></span> BUILDING AT SYSCO <span class="eyebrow-line"></span> COLOMBO, LK</div>
+          <div class="eyebrow"><span class="availability-dot"></span> ASSOCIATE TECH LEAD <span class="eyebrow-line"></span> COLOMBO, LK</div>
           <h1>Building systems<br />that <span class="accent-word">move people</span><span class="cursor">.</span></h1>
-          <p class="hero-intro">Hey, I’m <strong>Janith</strong> — a software engineer and technical lead shaping dependable products for the real world.</p>
+          <p class="hero-intro">Hey, I’m <strong>Janith</strong> — a software engineer and technical lead building dependable products, with a thoughtful approach to AI-assisted and agentic engineering.</p>
           <div class="hero-meta"><span class="mono">01 / ENGINEERING</span><span class="meta-rule"></span><span class="mono">02 / PEOPLE</span><span class="meta-rule"></span><span class="mono">03 / IMPACT</span></div>
           <div class="hero-actions"><a class="button-primary" href="#experience">Explore my work <span>↓</span></a><a class="button-quiet" href={`${import.meta.env.BASE_URL}/cv/`}>Recruiter view <span>↗</span></a></div>
           <div class="hero-socials"><a href={profile.github} target="_blank" rel="noreferrer">GitHub <span>↗</span></a><a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn <span>↗</span></a><a href={`mailto:${profile.email}`}>Email <span>↗</span></a></div>
@@ -37,9 +37,9 @@ const skills = profile.skillGroups.flatMap((group) => group.skills);
         <div class="section-heading"><span class="section-index mono">01 — PROFILE</span><span class="section-rule"></span><span class="mono section-note">A LITTLE CONTEXT</span></div>
         <div class="about-grid">
           <h2>Good software<br />starts with <span class="serif-italic">good questions.</span></h2>
-          <div class="about-body"><p>{profile.statement}</p><div class="about-callout"><span class="callout-mark">↳</span><p>Currently leading customer experience engineering at <strong>SyscoLABS</strong>, while pursuing an M.Sc. in Advanced Software Engineering.</p></div></div>
+          <div class="about-body"><p>{profile.statement}</p><div class="about-callout"><span class="callout-mark">↳</span><p>Currently leading customer experience engineering at <strong>SyscoLABS</strong>. Completed a P.Dip. in Advanced Software Engineering and reading for the M.Sc. at the University of Westminster.</p></div></div>
         </div>
-        <div class="quick-facts"><div><span class="fact-label mono">CURRENT ROLE</span><strong>Associate Technical Lead</strong><small>SyscoLABS Technologies</small></div><div><span class="fact-label mono">FOCUS</span><strong>Scalable product engineering</strong><small>APIs · distributed systems · UX</small></div><div><span class="fact-label mono">BASED IN</span><strong>Colombo, Sri Lanka</strong><small>UTC +05:30</small></div><div><span class="fact-label mono">EDUCATION</span><strong>M.Sc. Advanced Software Engineering</strong><small>University of Westminster · Reading</small></div></div>
+        <div class="quick-facts"><div><span class="fact-label mono">CURRENT ROLE</span><strong>Associate Technical Lead</strong><small>SyscoLABS Technologies</small></div><div><span class="fact-label mono">FOCUS</span><strong>Scalable product engineering</strong><small>APIs · distributed systems · UX</small></div><div><span class="fact-label mono">BASED IN</span><strong>Colombo, Sri Lanka</strong><small>UTC +05:30</small></div><div><span class="fact-label mono">EDUCATION</span><strong>P.Dip. Advanced Software Engineering</strong><small>Reading for M.Sc. · University of Westminster</small></div></div>
       </section>
 
       <section id="experience" class="experience section-wrap section-block">
@@ -60,10 +60,10 @@ const skills = profile.skillGroups.flatMap((group) => group.skills);
 
       <section id="stack" class="stack section-wrap section-block">
         <div class="section-heading"><span class="section-index mono">04 — TOOLKIT</span><span class="section-rule"></span><span class="mono section-note">TOOLS ARE ONLY THE START</span></div>
-        <div class="stack-head"><div><h2>My <span class="serif-italic">working set.</span></h2><p>Tap a discipline to explore the tools I reach for.</p></div><span class="stack-count mono">{skills.length.toString().padStart(2,'0')} SKILLS IN ROTATION</span></div>
+        <div class="stack-head"><div><h2>My <span class="serif-italic">Tech Stack.</span></h2><p>A practical toolkit for building, shipping, and thoughtfully augmenting software.</p></div><span class="stack-count mono">{skills.length.toString().padStart(2,'0')} TOOLS IN ROTATION</span></div>
         <div class="filter-row" role="group" aria-label="Filter skills"><button class="filter-button active" data-filter="all">Everything <span>{skills.length}</span></button>{profile.skillGroups.map((group) => <button class="filter-button" data-filter={group.id}>{group.label} <span>{group.skills.length}</span></button>)}</div>
-        <div class="skill-grid" id="skill-grid">{skills.map((skill, index) => <div class="skill-tile" data-group={skill.group} style={`--skill-accent:${skill.color};--skill-icon:url('${import.meta.env.BASE_URL}/icons/${skill.icon}.svg');--tile-delay:${(index % 8) * 35}ms`}><span class="skill-glyph" role="img" aria-label={`${skill.name} icon`}></span><span class="skill-name">{skill.name}</span><span class="skill-arrow">↗</span></div>)}</div>
-        <div class="stack-foot"><span class="mono">ALSO IN THE MIX</span><p>Agile · Scrum · Microservices · System Design · CI/CD · Agentic Development</p></div>
+        <div class="skill-grid" id="skill-grid">{skills.map((skill, index) => <a class="skill-tile" data-group={skill.group} href={skill.url} target="_blank" rel="noopener noreferrer" aria-label={`${skill.name} official site (opens in a new tab)`} title={`Visit ${skill.name}`} style={`--skill-accent:${skill.color};--skill-icon:url('${import.meta.env.BASE_URL}/icons/${skill.icon}.svg');--tile-delay:${(index % 8) * 35}ms`}><span class="skill-glyph" role="img" aria-label={`${skill.name} icon`}></span><span class="skill-name">{skill.name}</span><span class="skill-arrow" aria-hidden="true">↗</span></a>)}</div>
+        <div class="stack-foot"><span class="mono">ALSO IN THE MIX</span><p>{profile.practices.join(' · ')}</p></div>
       </section>
 
       <section class="soft-skills section-wrap section-block">

@@ -1,137 +1,168 @@
+import json
 from pathlib import Path
-
-from reportlab.lib import colors
-from reportlab.lib.enums import TA_LEFT
-from reportlab.lib.pagesizes import A4
-from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
-from reportlab.lib.units import mm
-from reportlab.platypus import (
-    SimpleDocTemplate, Paragraph, Spacer, HRFlowable, KeepTogether, ListFlowable, ListItem
-)
 from xml.sax.saxutils import escape
 
-OUT = Path('public/janith-ganepola-cv.pdf')
-BLUE = colors.HexColor('#185eaa')
-NAVY = colors.HexColor('#142b45')
-BODY = colors.HexColor('#2c4054')
-MUTED = colors.HexColor('#53697f')
-RULE = colors.HexColor('#a8c7e8')
+from reportlab.lib import colors
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
+from reportlab.lib.units import mm
+from reportlab.platypus import (
+    HRFlowable,
+    KeepTogether,
+    Paragraph,
+    SimpleDocTemplate,
+    Spacer,
+    Table,
+    TableStyle,
+)
+
+ROOT = Path(__file__).resolve().parents[1]
+PROFILE = json.loads((ROOT / 'src/data/profile.json').read_text(encoding='utf-8'))
+OUT = ROOT / 'public/janith-ganepola-cv.pdf'
+
+BLUE = colors.HexColor('#145da9')
+NAVY = colors.HexColor('#172d45')
+BODY = colors.HexColor('#34495e')
+MUTED = colors.HexColor('#52667a')
+RULE = colors.HexColor('#d7e2ef')
+
 styles = getSampleStyleSheet()
-styles.add(ParagraphStyle(name='Name', fontName='Helvetica-Bold', fontSize=25, leading=27, textColor=NAVY, spaceAfter=3))
-styles.add(ParagraphStyle(name='Role', fontName='Helvetica-Bold', fontSize=10.5, leading=13, textColor=BLUE, spaceAfter=3))
-styles.add(ParagraphStyle(name='ContactLine', fontName='Helvetica', fontSize=8.1, leading=10.2, textColor=MUTED))
-styles.add(ParagraphStyle(name='SectionTitle', fontName='Helvetica-Bold', fontSize=9.2, leading=11, textColor=BLUE, spaceBefore=8, spaceAfter=4, uppercase=True))
-styles.add(ParagraphStyle(name='Summary', fontName='Helvetica', fontSize=9.1, leading=12, textColor=BODY))
-styles.add(ParagraphStyle(name='EntryTitle', fontName='Helvetica-Bold', fontSize=9.4, leading=11.3, textColor=NAVY, spaceAfter=1))
-styles.add(ParagraphStyle(name='EntryMeta', fontName='Helvetica-Oblique', fontSize=8.3, leading=10, textColor=BLUE, spaceAfter=1))
-styles.add(ParagraphStyle(name='BodyCompact', fontName='Helvetica', fontSize=8.2, leading=10.3, textColor=BODY))
-styles.add(ParagraphStyle(name='Skills', fontName='Helvetica', fontSize=8.1, leading=10, textColor=BODY))
-styles.add(ParagraphStyle(name='Small', fontName='Helvetica', fontSize=7.9, leading=9.6, textColor=MUTED))
+styles.add(ParagraphStyle(name='Eyebrow', fontName='Courier', fontSize=7.2, leading=9, textColor=BLUE, spaceAfter=3))
+styles.add(ParagraphStyle(name='Name', fontName='Helvetica-Bold', fontSize=25, leading=27, textColor=NAVY, spaceAfter=4))
+styles.add(ParagraphStyle(name='Role', fontName='Helvetica-Bold', fontSize=9.8, leading=12, textColor=BODY))
+styles.add(ParagraphStyle(name='Contact', fontName='Helvetica', fontSize=7.6, leading=10, textColor=MUTED, alignment=2))
+styles.add(ParagraphStyle(name='Section', fontName='Courier-Bold', fontSize=8.8, leading=10.5, textColor=BLUE, spaceBefore=6.5, spaceAfter=3.5))
+styles.add(ParagraphStyle(name='Summary', fontName='Helvetica', fontSize=8.5, leading=11.6, textColor=BODY))
+styles.add(ParagraphStyle(name='Entry', fontName='Helvetica-Bold', fontSize=9.1, leading=10.8, textColor=NAVY))
+styles.add(ParagraphStyle(name='Date', fontName='Courier', fontSize=7.4, leading=9, textColor=BLUE, alignment=2))
+styles.add(ParagraphStyle(name='Meta', fontName='Helvetica', fontSize=8.1, leading=9.8, textColor=BLUE, spaceAfter=1.5))
+styles.add(ParagraphStyle(name='BodyCompact', fontName='Helvetica', fontSize=8, leading=10.1, textColor=BODY))
+styles.add(ParagraphStyle(name='Small', fontName='Helvetica', fontSize=7.6, leading=9.5, textColor=MUTED))
+styles.add(ParagraphStyle(name='SkillLabel', fontName='Helvetica-Bold', fontSize=7.6, leading=9.6, textColor=NAVY))
+styles.add(ParagraphStyle(name='SkillValue', fontName='Helvetica', fontSize=7.6, leading=9.6, textColor=BODY))
+
 
 def plain(value):
-    return str(value).replace('—','-').replace('–','-').replace('’',"'").replace('·','/').replace('–','-')
+    return (str(value).replace('—', '-').replace('–', '-').replace('−', '-')
+            .replace('’', "'").replace('‘', "'").replace('·', ' | '))
 
-def p(value, style='BodyCompact'):
+
+def para(value, style='BodyCompact'):
     return Paragraph(escape(plain(value)), styles[style])
 
-def heading(text):
-    return [Paragraph(escape(text.upper()), styles['SectionTitle']),
-            HRFlowable(width='100%', thickness=.65, color=RULE, spaceBefore=0, spaceAfter=4)]
 
-doc = SimpleDocTemplate(
-    str(OUT), pagesize=A4,
-    rightMargin=15*mm, leftMargin=15*mm,
-    topMargin=11*mm, bottomMargin=10*mm,
-    title='Janith Ganepola - CV',
-    author='Janith Ganepola',
-    pageCompression=1,
-)
-story = []
-story += [Paragraph('Janith Ganepola', styles['Name']),
-          Paragraph('ASSOCIATE TECHNICAL LEAD  |  SyscoLABS Technologies (Pvt.) Ltd.', styles['Role']),
-          Paragraph('Colombo, Sri Lanka  |  +94 71 389 3895  |  janithgan@gmail.com  |  linkedin.com/in/janithganepola  |  github.com/JanithGan', styles['ContactLine']),
-          Spacer(1, 4)]
-story += heading('Professional Summary')
-summary = ('Software engineering and technical leadership professional with experience designing, developing, and supporting scalable, high-performance software systems. Skilled in solution design, REST and GraphQL API development, Node.js and Java microservices, React.js front-end development, event-driven systems, and production support. Delivers end-to-end product features through Agile engineering practices, maintainable software, and continuous improvement.')
-story.append(p(summary, 'Summary'))
+def section(title):
+    return [Paragraph(escape(title.upper()), styles['Section']),
+            HRFlowable(width='100%', thickness=.55, color=RULE, spaceBefore=0, spaceAfter=2)]
 
-story += heading('Professional Experience')
-profile_experience = [
-    {
-        'role':'Associate Technical Lead',
-        'organization':'SyscoLABS Technologies (Pvt.) Ltd.',
-        'period':'May 2022 - Present',
-        'context':'Sysco Shop E-commerce / Customer Experience (US)',
-        'bullets':[
-            'Built and optimized GraphQL and REST APIs with Node.js and Java microservices for scalability and maintainability.',
-            'Developed React.js front ends for ordering, checkout, and delivery workflows.',
-            'Designed event-driven messaging systems for consistent, efficient data processing.',
-            'Delivered product recommendation and order notification/email features to improve user engagement.',
-            'Provided on-call production support, helping maintain 99% SLA site reliability.'
-        ]
-    },
-    {
-        'role':'Software Engineer Intern',
-        'organization':'WSO2 Lanka (Pvt.) Ltd.',
-        'period':'October 2020 - March 2021',
-        'context':'Identity and Access Management (IAM)',
-        'bullets':['Developed an Angular OAuth 2.0 / OpenID Connect (OIDC) authentication SDK for WSO2 Asgardeo cloud identity-as-a-service (IDaaS) integration.']
-    }
-]
-for job in profile_experience:
-    block = [Paragraph(f"<b>{escape(job['role'])}</b>  <font color='#185eaa'>| {escape(job['period'])}</font>", styles['EntryTitle']),
-             p(job['organization'] + ' / ' + job['context'], 'EntryMeta')]
-    for bullet in job['bullets']:
-        block.append(Paragraph('&bull;&nbsp; ' + escape(plain(bullet)), styles['BodyCompact']))
-    block.append(Spacer(1, 3))
-    story.append(KeepTogether(block))
 
-story += heading('Education')
-for degree, school, period, note in [
-    ('M.Sc. in Advanced Software Engineering','University of Westminster, UK','March 2024 - Present','Reading'),
-    ('B.Sc. Engineering Honours (Electrical & Electronic)','University of Moratuwa, Sri Lanka','August 2017 - July 2022','CGPA 3.97/4.20 / Dean’s List'),
-    ('G.C.E. Advanced Level Examination (Mathematics)','Nalanda College, Colombo 10, Sri Lanka','August 2016','District Rank 7 / Island Rank 23 / Z-Score 2.6931')
-]:
-    story.append(Paragraph(f"<b>{escape(plain(degree))}</b>  <font color='#185eaa'>| {escape(plain(period))}</font>", styles['EntryTitle']))
-    story.append(p(school + ' / ' + note, 'Small'))
+def title_row(title, date=''):
+    table = Table([[para(title, 'Entry'), para(date, 'Date')]], colWidths=[137*mm, 45*mm])
+    table.setStyle(TableStyle([
+        ('VALIGN', (0, 0), (-1, -1), 'TOP'),
+        ('LEFTPADDING', (0, 0), (-1, -1), 0),
+        ('RIGHTPADDING', (0, 0), (-1, -1), 0),
+        ('TOPPADDING', (0, 0), (-1, -1), 0),
+        ('BOTTOMPADDING', (0, 0), (-1, -1), 0),
+    ]))
+    return table
 
-story += heading('Projects')
-projects = [
-    ('Sysco Shop E-commerce - Customer Experience (US)', 'Product engineering across GraphQL/REST APIs, React.js ordering and checkout workflows, event-driven messaging, product recommendations, order notifications, and production reliability. Technologies: Node.js, Java, GraphQL, REST, React.js, Kafka, Avro.'),
-    ('WSO2 Asgardeo OAuth 2.0 / OIDC Authentication SDK', 'Developed an Angular authentication SDK for WSO2 Asgardeo cloud IDaaS integration. Technologies: Angular, OAuth 2.0, OpenID Connect, Identity and Access Management.')
-]
-for title, description in projects:
-    story.append(Paragraph(escape(plain(title)), styles['EntryTitle']))
-    story.append(p(description, 'BodyCompact'))
-    story.append(Spacer(1, 2))
 
-story += heading('Technical Skills')
-for label, values in [
-    ('Programming Languages','JavaScript, TypeScript, Java, Python, C/C++, Go'),
-    ('Frameworks & APIs','Node.js, Express, Spring Boot, Apollo GraphQL, React.js, Angular, Redux'),
-    ('Cloud & Data','AWS (EC2, S3, SQS, RDS), Google Cloud Platform (GCP), Firebase, SQL, NoSQL, Redis, Kafka, Avro'),
-    ('DevOps, Testing & Tools','Docker, Kubernetes, Jenkins, GitHub Actions, Jest, JUnit, Git, Jira, GitHub Copilot, Claude, Cursor'),
-    ('Practices','Agile, Scrum, Microservices, System Design, CI/CD, Agentic Development')
-]:
-    story.append(Paragraph(f'<b>{escape(label)}:</b> {escape(plain(values))}', styles['Skills']))
-
-story += heading('Soft Skills')
-story.append(p('Technical leadership, solution design, Agile collaboration, continuous learning, engineering excellence.', 'Skills'))
-
-story += heading('Certifications & Professional Membership')
-for title, issuer, period in [
-    ('Associate Member (AMIE)','Institution of Engineers Sri Lanka (IESL)','2018 - Present'),
-    ('IELTS English Proficiency - Band 8','', 'July 2023'),
-    ('Google Cloud Platform Fundamentals','Cloud Infrastructure','July 2020')
-]:
-    line = title + ((' / ' + issuer) if issuer else '') + ' / ' + period
-    story.append(p(line, 'Skills'))
-
-def draw_white_background(canvas, doc):
+def draw_page(canvas, doc):
     canvas.saveState()
-    canvas.setFillColor(colors.white)
-    canvas.rect(0, 0, A4[0], A4[1], stroke=0, fill=1)
+    canvas.setFillColor(BLUE)
+    canvas.rect(0, A4[1] - 2.2*mm, A4[0], 2.2*mm, stroke=0, fill=1)
+    canvas.setStrokeColor(RULE)
+    canvas.setLineWidth(.45)
+    canvas.line(14*mm, 7*mm, A4[0] - 14*mm, 7*mm)
+    canvas.setFont('Courier', 6.2)
+    canvas.setFillColor(MUTED)
+    canvas.drawString(14*mm, 4.2*mm, 'JANITH GANEPOLA  |  COLOMBO, SRI LANKA')
+    canvas.drawRightString(A4[0] - 14*mm, 4.2*mm, f'PAGE {doc.page}')
     canvas.restoreState()
 
-doc.build(story, onFirstPage=draw_white_background, onLaterPages=draw_white_background)
+
+doc = SimpleDocTemplate(
+    str(OUT), pagesize=A4, rightMargin=14*mm, leftMargin=14*mm,
+    topMargin=8*mm, bottomMargin=11*mm,
+    title='Janith Ganepola - Curriculum Vitae', author=PROFILE['name'],
+    pageCompression=1,
+)
+width = A4[0] - 28*mm
+contact = '<br/>'.join(escape(plain(s)) for s in [
+    f"{PROFILE['email']}  |  {PROFILE['phone']}",
+    PROFILE['location'],
+    'linkedin.com/in/janithganepola',
+    'github.com/JanithGan',
+])
+header = Table([[
+    [para('SOFTWARE ENGINEERING  |  TECHNICAL LEADERSHIP', 'Eyebrow'),
+     para(PROFILE['name'], 'Name'),
+     para(f"{PROFILE['role']}  |  {PROFILE['company']}", 'Role')],
+    Paragraph(contact, styles['Contact']),
+]], colWidths=[112*mm, width - 112*mm])
+header.setStyle(TableStyle([
+    ('VALIGN', (0, 0), (-1, -1), 'BOTTOM'),
+    ('LEFTPADDING', (0, 0), (-1, -1), 0),
+    ('RIGHTPADDING', (0, 0), (-1, -1), 0),
+    ('TOPPADDING', (0, 0), (-1, -1), 0),
+    ('BOTTOMPADDING', (0, 0), (-1, -1), 6),
+    ('LINEBELOW', (0, 0), (-1, -1), 1.4, BLUE),
+]))
+
+story = [header, Spacer(1, 1.5*mm)]
+story += section('Profile')
+story.append(para(PROFILE['statement'], 'Summary'))
+
+story += section('Experience')
+for job in PROFILE['experience']:
+    block = [title_row(job['role'], job['period']),
+             para(f"{job['organization']}  |  {job['context']}", 'Meta')]
+    for bullet in job['bullets']:
+        block.append(Paragraph('&bull;&nbsp; ' + escape(plain(bullet)), styles['BodyCompact']))
+    block.append(Spacer(1, 1.8*mm))
+    story.append(KeepTogether(block))
+
+story += section('Education')
+for item in PROFILE['education']:
+    block = [title_row(item['degree'], item['period']),
+             para(f"{item['school']}  |  {item['note']}", 'Small'),
+             Spacer(1, 1.2*mm)]
+    story.append(KeepTogether(block))
+
+story += section('Selected project work')
+for project in PROFILE['projects']:
+    block = [title_row(project['name'], project['period']),
+             para(project['subtitle'], 'Meta'),
+             para(project['description'], 'BodyCompact'),
+             para('Technologies: ' + ', '.join(project['technologies']), 'Small'),
+             Spacer(1, 1.6*mm)]
+    story.append(KeepTogether(block))
+
+story += section('Technical skills')
+skill_rows = []
+for group in PROFILE['skillGroups']:
+    names = ', '.join(skill['name'] for skill in group['skills'])
+    skill_rows.append([para(group['label'], 'SkillLabel'), para(names, 'SkillValue')])
+skill_rows.append([para('Practices', 'SkillLabel'), para(', '.join(PROFILE['practices']), 'SkillValue')])
+skills = Table(skill_rows, colWidths=[37*mm, width - 37*mm], hAlign='LEFT')
+skills.setStyle(TableStyle([
+    ('VALIGN', (0, 0), (-1, -1), 'TOP'),
+    ('LEFTPADDING', (0, 0), (-1, -1), 0),
+    ('RIGHTPADDING', (0, 0), (-1, -1), 2*mm),
+    ('TOPPADDING', (0, 0), (-1, -1), 2),
+    ('BOTTOMPADDING', (0, 0), (-1, -1), 2.5),
+    ('LINEBELOW', (0, 0), (-1, -1), .25, RULE),
+]))
+story.append(skills)
+
+story += section('Soft skills')
+story.append(para('  |  '.join(PROFILE['softSkills']), 'BodyCompact'))
+
+story += section('Credentials')
+for credential in PROFILE['certifications']:
+    parts = [credential['title'], credential['issuer'], credential['period']]
+    story.append(para('  |  '.join(part for part in parts if part), 'Small'))
+
+doc.build(story, onFirstPage=draw_page, onLaterPages=draw_page)
 print(f'Created {OUT} ({OUT.stat().st_size} bytes)')
