@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { profile } from '../data/profile.js';
+const skills = profile.skillGroups.flatMap((group) => group.skills);
+---
+<BaseLayout title="Janith Ganepola — Software Engineer" description="Associate Technical Lead building resilient systems and thoughtful product experiences.">
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="wordmark" href="#top" aria-label="Janith Ganepola home"><span class="mark">JG</span><span>JANITH GANEPOLA</span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#stack">Stack</a><a href="#journey">Journey</a>
+      </nav>
+      <div class="header-actions"><a class="mini-cv" href="/janith-ganepola-cv.pdf" download>Download CV <span>↗</span></a><button id="theme-toggle" aria-label="Switch to light mode" title="Switch color theme"><span class="theme-icon">◐</span></button><button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button></div>
+    </header>
+
+    <main id="top">
+      <section class="hero section-wrap">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="availability-dot"></span> BUILDING AT SYSCO <span class="eyebrow-line"></span> COLOMBO, LK</div>
+          <h1>Building systems<br />that <span class="accent-word">move people</span><span class="cursor">.</span></h1>
+          <p class="hero-intro">Hey, I’m <strong>Janith</strong> — a software engineer and technical lead shaping dependable products for the real world.</p>
+          <div class="hero-meta"><span class="mono">01 / ENGINEERING</span><span class="meta-rule"></span><span class="mono">02 / PEOPLE</span><span class="meta-rule"></span><span class="mono">03 / IMPACT</span></div>
+          <div class="hero-actions"><a class="button-primary" href="#experience">Explore my work <span>↓</span></a><a class="button-quiet" href="/cv">Recruiter view <span>↗</span></a></div>
+          <div class="hero-socials"><a href={profile.github} target="_blank" rel="noreferrer">GitHub <span>↗</span></a><a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn <span>↗</span></a><a href={`mailto:${profile.email}`}>Email <span>↗</span></a></div>
+        </div>
+        <div class="hero-visual">
+          <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
+          <div class="portrait-card"><img src="/janith-ganepola-portrait.jpg" alt="Janith Ganepola" /><span class="portrait-label mono">JANITH GANEPOLA</span></div>
+          <div class="floating-chip chip-top"><span class="chip-pulse"></span> SYSTEMS THINKER</div>
+          <div class="floating-chip chip-bottom"><span class="chip-code">{ }</span> SHIPS WITH CARE</div>
+          <div class="visual-cross cross-a">+</div><div class="visual-cross cross-b">+</div>
+        </div>
+        <a class="scroll-cue mono" href="#about"><span class="scroll-line"></span> SCROLL TO EXPLORE</a>
+      </section>
+
+      <section id="about" class="about section-wrap section-block">
+        <div class="section-heading"><span class="section-index mono">01 — PROFILE</span><span class="section-rule"></span><span class="mono section-note">A LITTLE CONTEXT</span></div>
+        <div class="about-grid">
+          <h2>Good software<br />starts with <span class="serif-italic">good questions.</span></h2>
+          <div class="about-body"><p>{profile.statement}</p><div class="about-callout"><span class="callout-mark">↳</span><p>Currently leading customer experience engineering at <strong>SyscoLABS</strong>, while pursuing an M.Sc. in Advanced Software Engineering.</p></div></div>
+        </div>
+        <div class="quick-facts"><div><span class="fact-label mono">CURRENT ROLE</span><strong>Associate Technical Lead</strong><small>SyscoLABS Technologies</small></div><div><span class="fact-label mono">FOCUS</span><strong>Scalable product engineering</strong><small>APIs · distributed systems · UX</small></div><div><span class="fact-label mono">BASED IN</span><strong>Colombo, Sri Lanka</strong><small>UTC +05:30</small></div><div><span class="fact-label mono">EDUCATION</span><strong>M.Sc. Advanced Software Engineering</strong><small>University of Westminster · Reading</small></div></div>
+      </section>
+
+      <section id="experience" class="experience section-wrap section-block">
+        <div class="section-heading"><span class="section-index mono">02 — EXPERIENCE</span><span class="section-rule"></span><span class="mono section-note">THINGS I’VE HELPED BUILD</span></div>
+        <div class="experience-intro"><h2>Work with<br /><span class="serif-italic">real-world edges.</span></h2><p>From identity platforms to high-volume commerce, I care about systems that stay useful when the happy path ends.</p></div>
+        <div class="timeline">
+          {profile.experience.map((job, index) => <article class="job-card reveal">
+            <div class="job-index mono">0{index + 1}</div><div class="job-main"><div class="job-head"><div><h3>{job.role}</h3><a href={index === 0 ? 'https://www.syscolabs.com/' : 'https://wso2.com/'} target="_blank" rel="noreferrer" class="company">{job.organization} <span>↗</span></a></div><div class="job-period mono">{job.period}<small>{job.type}</small></div></div><p class="job-context">{job.context}</p><ul>{job.bullets.map((bullet) => <li>{bullet}</li>)}</ul></div>
+          </article>)}
+        </div>
+      </section>
+
+      <section id="projects" class="projects section-wrap section-block">
+        <div class="section-heading"><span class="section-index mono">03 — SELECTED PROJECT WORK</span><span class="section-rule"></span><span class="mono section-note">PRODUCTS AND PLATFORMS</span></div>
+        <div class="projects-head"><h2>Work that ships<br /><span class="serif-italic">into the world.</span></h2><p>Selected product and platform work from my professional experience.</p></div>
+        <div class="project-grid">{profile.projects.map((project, index) => <article class="project-card reveal"><div class="project-card-top"><span class="project-index mono">0{index + 1} / PROJECT WORK</span><span class="project-period mono">{project.period}</span></div><h3>{project.name}</h3><p class="project-subtitle">{project.subtitle}</p><p class="project-description">{project.description}</p><div class="project-tags">{project.technologies.map((technology) => <span>{technology}</span>)}</div><span class="project-corner">↗</span></article>)}</div>
+      </section>
+
+      <section id="stack" class="stack section-wrap section-block">
+        <div class="section-heading"><span class="section-index mono">04 — TOOLKIT</span><span class="section-rule"></span><span class="mono section-note">TOOLS ARE ONLY THE START</span></div>
+        <div class="stack-head"><div><h2>My <span class="serif-italic">working set.</span></h2><p>Tap a discipline to explore the tools I reach for.</p></div><span class="stack-count mono">{skills.length.toString().padStart(2,'0')} SKILLS IN ROTATION</span></div>
+        <div class="filter-row" role="group" aria-label="Filter skills"><button class="filter-button active" data-filter="all">Everything <span>{skills.length}</span></button>{profile.skillGroups.map((group) => <button class="filter-button" data-filter={group.id}>{group.label} <span>{group.skills.length}</span></button>)}</div>
+        <div class="skill-grid" id="skill-grid">{skills.map((skill, index) => <div class="skill-tile" data-group={skill.group} style={`--skill-accent:${skill.color};--skill-icon:url('/icons/${skill.icon}.svg');--tile-delay:${(index % 8) * 35}ms`}><span class="skill-glyph" role="img" aria-label={`${skill.name} icon`}></span><span class="skill-name">{skill.name}</span><span class="skill-arrow">↗</span></div>)}</div>
+        <div class="stack-foot"><span class="mono">ALSO IN THE MIX</span><p>Agile · Scrum · Microservices · System Design · CI/CD · Agentic Development</p></div>
+      </section>
+
+      <section class="soft-skills section-wrap section-block">
+        <div class="section-heading"><span class="section-index mono">05 — HOW I WORK</span><span class="section-rule"></span><span class="mono section-note">PRACTICE AND PEOPLE</span></div>
+        <div class="soft-skills-row"><h2>Good engineering<br /><span class="serif-italic">is a team sport.</span></h2><div class="soft-skill-list">{profile.softSkills.map((skill, index) => <span><i class="mono">0{index + 1}</i>{skill}</span>)}</div></div>
+      </section>
+
+      <section id="journey" class="journey section-wrap section-block">
+        <div class="section-heading"><span class="section-index mono">06 — EDUCATION</span><span class="section-rule"></span><span class="mono section-note">THE LONG GAME</span></div>
+        <div class="journey-grid"><div><h2>Learning is<br /><span class="serif-italic">part of the job.</span></h2><p class="journey-lede">Curiosity keeps the craft moving. Here’s the path so far.</p><div class="cert-card"><span class="cert-symbol">✳</span><div><span class="mono cert-kicker">PROFESSIONAL BODY</span><strong>Associate Member (AMIE)</strong><small>Institution of Engineers Sri Lanka · 2018 — Present</small></div></div><div class="cert-card"><span class="cert-symbol">◎</span><div><span class="mono cert-kicker">LANGUAGE</span><strong>IELTS · Band 8</strong><small>Jul 2023</small></div></div><div class="cert-card"><span class="cert-symbol">◈</span><div><span class="mono cert-kicker">CLOUD FOUNDATIONS</span><strong>Google Cloud Platform Fundamentals</strong><small>Cloud Infrastructure · Jul 2020</small></div></div></div>
+          <div class="education-list">{profile.education.map((item, index) => <article class="education-item"><div class="education-date mono">{item.period}<span class="edu-marker">{index === 0 ? '●' : '○'}</span></div><div><h3>{item.degree}</h3><p>{item.school}</p><small>{item.note}</small></div></article>)}</div>
+        </div>
+      </section>
+
+      <section class="contact section-wrap section-block">
+        <div class="contact-panel"><div class="contact-orb"></div><span class="mono contact-kicker">HAVE A GOOD PROBLEM?</span><h2>Let’s make it<br /><span class="serif-italic">work better.</span></h2><p>For thoughtful teams, tricky systems, and the next thing worth building.</p><div class="contact-actions"><a href={`mailto:${profile.email}`} class="button-primary">Say hello <span>↗</span></a><button class="copy-email" id="copy-email" data-email={profile.email}>Copy email <span>▢</span></button></div></div>
+        <div class="contact-aside"><span class="mono">DIRECT LINE</span><a href={`mailto:${profile.email}`}>{profile.email} ↗</a><span class="mono">ELSEWHERE</span><a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a><a href={profile.github} target="_blank" rel="noreferrer">GitHub ↗</a><span class="mono">BASED IN</span><strong>Colombo, Sri Lanka</strong></div>
+      </section>
+    </main>
+    <footer class="footer section-wrap"><a class="wordmark" href="#top"><span class="mark">JG</span><span>JANITH GANEPOLA</span></a><span class="footer-note mono">BUILT WITH INTENTION · © 2026</span><a class="back-top mono" href="#top">BACK TO TOP ↑</a></footer>
+    <div class="toast" id="toast" role="status" aria-live="polite">Email copied to clipboard</div>
+  </div>
+  <script>
+    const toggle = document.querySelector('#theme-toggle');
+    toggle?.addEventListener('click', () => {
+      const light = document.body.classList.toggle('light-mode');
+      toggle.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
+      localStorage.setItem('jg-theme', light ? 'light' : 'dark');
+    });
+    if (localStorage.getItem('jg-theme') === 'light') document.body.classList.add('light-mode');
+    const filterButtons = [...document.querySelectorAll('.filter-button')];
+    const tiles = [...document.querySelectorAll('.skill-tile')];
+    filterButtons.forEach((button) => button.addEventListener('click', () => {
+      filterButtons.forEach((item) => item.classList.toggle('active', item === button));
+      tiles.forEach((tile) => { tile.hidden = button.dataset.filter !== 'all' && tile.dataset.group !== button.dataset.filter; });
+    }));
+    const menuButton = document.querySelector('#menu-toggle');
+    menuButton?.addEventListener('click', () => {
+      const open = document.querySelector('.nav-links').classList.toggle('nav-open');
+      menuButton.setAttribute('aria-expanded', String(open));
+    });
+    document.querySelectorAll('.nav-links a').forEach((link) => link.addEventListener('click', () => document.querySelector('.nav-links').classList.remove('nav-open')));
+    const revealObserver = new IntersectionObserver((entries) => entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add('visible'); revealObserver.unobserve(entry.target); } }), { threshold: .14 });
+    document.querySelectorAll('.reveal, .education-item, .skill-tile').forEach((item) => revealObserver.observe(item));
+    document.querySelector('#copy-email')?.addEventListener('click', async (event) => {
+      await navigator.clipboard.writeText(event.currentTarget.dataset.email);
+      const toast = document.querySelector('#toast'); toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2200);
+    });
+  </script>
+</BaseLayout>
