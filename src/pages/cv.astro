@@ -4,7 +4,7 @@ import { profile } from '../data/profile.js';
 import '../styles/cv.css';
 const allSkills = profile.skillGroups.map((group) => ({ label: group.label, skills: group.skills.map((skill) => skill.name).join(' · ') }));
 ---
-<BaseLayout title="Janith Ganepola — CV" description="Recruiter-friendly CV for Janith Ganepola, Associate Technical Lead.">
+<BaseLayout title="Janith Ganepola | CV — Associate Technical Lead" description="View the CV of Janith Ganepola, Associate Technical Lead and software engineer. Experience in scalable software systems, APIs, distributed systems, and product engineering." canonicalUrl={new URL(`${import.meta.env.BASE_URL.replace(/\/$/, '')}/cv/`, Astro.site).href}>
   <main class="cv-page">
     <div class="cv-toolbar"><a href={import.meta.env.BASE_URL} class="cv-back">← Portfolio</a><span>Recruiter edition · Updated December 2026</span><a class="cv-download" href={`${import.meta.env.BASE_URL}/janith-ganepola-cv.pdf`} download>Download PDF ↓</a><button id="print-cv" type="button">Print / Save as PDF ↗</button></div>
     <article class="resume-sheet">
