@@ -2,15 +2,15 @@
 const {
   title = 'Janith Ganepola | Associate Technical Lead & Software Engineer',
   description = 'Janith Ganepola is an Associate Technical Lead and software engineer in Colombo, Sri Lanka, building scalable products, APIs, and distributed systems.',
-  canonicalUrl = new URL(import.meta.env.BASE_URL + '/', Astro.site).href,
+  canonicalUrl = 'https://janithgan.github.io/portfolio/',
 } = Astro.props;
-const socialImage = new URL(import.meta.env.BASE_URL + '/janith-ganepola-portrait.jpg', Astro.site).href;
+const socialImage = 'https://janithgan.github.io/portfolio/janith-ganepola-portrait.jpg';
 const personSchema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
-  '@id': `${canonicalUrl}#janith-ganepola`,
+  '@id': 'https://janithgan.github.io/portfolio/#janith-ganepola',
   name: 'Janith Ganepola',
-  url: canonicalUrl,
+  url: 'https://janithgan.github.io/portfolio/',
   image: socialImage,
   jobTitle: 'Associate Technical Lead',
   worksFor: { '@type': 'Organization', name: 'SyscoLABS Technologies' },
